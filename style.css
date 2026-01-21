@@ -11,6 +11,13 @@
       --border:#23252b;
       --chip:#1e2026;
     }
+
+
+    .logo {
+  width: 140px;
+  border-radius: 50%;
+  height: auto;
+}
     *{box-sizing:border-box}
     html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family: Arial, Helvetica, sans-serif}
     a{color:var(--accent)}
