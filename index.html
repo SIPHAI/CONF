@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <title>WTF Confessions</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>WTF Confessions</h1>
+            <small>Confess. React. Keep it kind and Fun.</small>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Main sections">
+          <button
+            class="tab active"
+            data-tab="feed"
+            role="tab"
+            aria-selected="true"
+          >
+            Feed
+          </button>
+          <button
+            class="tab"
+            data-tab="submit"
+            role="tab"
+            aria-selected="false"
+          >
+            Submit
+          </button>
+          <button class="tab" data-tab="admin" role="tab" aria-selected="false">
+            Admin
+          </button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- ====== Left column: Feed / Submit / Admin ====== -->
+        <main id="main">
+          <!-- Feed -->
+          <section
+            id="feed"
+            class="card"
+            role="region"
+            aria-label="Approved confessions"
+          >
+            <h2 style="margin: 0 0 12px">Approved confessions</h2>
+            <div id="feedList"></div>
+          </section>
+
+          <!-- Submit -->
+          <section
+            id="submit"
+            class="card"
+            role="region"
+            aria-label="Submit confession"
+            hidden
+          >
+            <h2 style="margin: 0 0 12px">Submit a confession</h2>
+            <form id="confForm">
+              <label for="title">Title (optional)</label>
+              <input
+                id="title"
+                name="title"
+                placeholder="e.g., My roommate’s cereal secret"
+              />
+
+              <label
+                class="tab active"
+                role="tab"
+                aria-selected="true"
+                for="body"
+                >Story (optional)</label
+              >
+              <textarea
+                id="body"
+                name="body"
+                placeholder="Tell your story… keep it respectful."
+              ></textarea>
+
+              <label for="hashtag">Hashtag (optional)</label>
+              <input
+                id="hashtag"
+                name="hashtag"
+                placeholder="#funfact #oops #confession"
+              />
+
+              <div class="row">
+                <div>
+                  <label for="name">Name (optional)</label>
+                  <input
+                    id="name"
+                    name="name"
+                    placeholder="Anonymous is cool too"
+                  />
+                </div>
+                <div>
+                  <label for="gender">Gender (optional)</label>
+                  <select id="gender" name="gender">
+                    <option value="">Prefer not to say</option>
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Non-binary</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <button class="btn" type="submit">Submit to review</button>
+              <p class="note">
+                Your confession goes to the admin queue. It appears in the feed
+                only after approval.
+              </p>
+            </form>
+          </section>
+
+          <!-- Admin -->
+          <section
+            id="admin"
+            class="card"
+            role="region"
+            aria-label="Admin review"
+            hidden
+          >
+            <div class="admin-bar">
+              <h2 style="margin: 0">Admin review</h2>
+              <span class="status-badge" id="adminStatus">Locked</span>
+            </div>
+            <div class="row" style="margin-top: 12px">
+              <input
+                id="adminPass"
+                placeholder="Enter admin passcode"
+                aria-label="Admin passcode"
+              />
+              <button class="btn secondary" id="adminLogin">Unlock</button>
+              <button class="btn danger" id="adminLogout" hidden>Lock</button>
+            </div>
+            <div class="divider"></div>
+            <div id="reviewList"></div>
+          </section>
+        </main>
+
+        <!-- ====== Right column: About / Tips ====== -->
+        <aside>
+          <div class="card">
+            <h3 style="margin: 0 0 8px">House rules</h3>
+            <ul style="margin: 8px 0 0 18px">
+              <li>Be kind—no hate, harassment, or doxxing.</li>
+              <li>Keep it fun. No graphic or harmful content.</li>
+              <li>One reaction per confession per user.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">#funfact</span>
+              <span class="chip">#confession</span>
+              <span class="chip">#oops</span>
+              <span class="chip">#lol</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin: 0 0 8px">Join Communities</h3>
+            <p class="note">
+              Your secret is safe here. Join the confession community.
+            </p>
+            <div class="social-icons">
+              <a
+                href="https://web.facebook.com/ownthedays05"
+                class="facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://t.me/wtf_confessions"
+                class="telegram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fab fa-telegram-plane"></i>
+              </a>
+              <a href="#" class="tiktok" target="_blank"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="footer">© 2026 WTF Confessions</p>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
