@@ -1,0 +1,5 @@
+VtOErwJmk5t2eRgt
+phalsiphai18_db_user
+
+mongodb+srv://phalsiphai18_db_user:VtOErwJmk5t2eRgt
+@cluster0.otewile.mongodb.net/confession_app?appName=Cluster0

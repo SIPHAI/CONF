@@ -7,7 +7,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+
     <link rel="icon" href="logoo.png" type="image/png" />
+
     <!-- <img src="logo.png" alt="My Brand Logo" class="logo" /> -->
 
     <title>WTF Confessions</title>
@@ -43,7 +45,14 @@
           <button class="tab" data-tab="admin" role="tab" aria-selected="false">
             Admin
           </button>
+          <span id="themeToggle" class="mode" aria-label="Toggle theme">
+            🌙
+          </span>
         </div>
+        <!-- <div class="lang-switcher">
+          <button id="lang-en">English</button>
+          <button id="lang-kh">ខ្មែរ</button>
+        </div> -->
       </header>
 
       <div class="grid">
@@ -74,16 +83,10 @@
               <input
                 id="title"
                 name="title"
-                placeholder="e.g., My roommate’s cereal secret"
+                placeholder="I crush on my best friend"
               />
 
-              <label
-                class="tab active"
-                role="tab"
-                aria-selected="true"
-                for="body"
-                >Story (optional)</label
-              >
+              <label for="body">Story (optional)</label>
               <textarea
                 id="body"
                 name="body"
@@ -91,11 +94,7 @@
               ></textarea>
 
               <label for="hashtag">Hashtag (optional)</label>
-              <input
-                id="hashtag"
-                name="hashtag"
-                placeholder="#funfact #oops #confession"
-              />
+              <input id="hashtag" name="hashtag" placeholder="#confession" />
 
               <div class="row">
                 <div>
@@ -120,7 +119,7 @@
 
               <div class="divider"></div>
               <button class="btn" type="submit">Submit to review</button>
-              <p class="note">
+              <p class="note" style="margin-top: 12px">
                 Your confession goes to the admin queue. It appears in the feed
                 only after approval.
               </p>
@@ -136,7 +135,7 @@
             hidden
           >
             <div class="admin-bar">
-              <h2 style="margin: 0">Admin review</h2>
+              <h3 style="margin: 0">Hi Admin! please enter your password</h3>
               <span class="status-badge" id="adminStatus">Locked</span>
             </div>
             <div class="row" style="margin-top: 12px">
@@ -163,7 +162,7 @@
               <li>One reaction per confession per user.</li>
             </ul>
             <div class="chips">
-              <span class="chip">#funfact</span>
+              <span class="chip">#fun</span>
               <span class="chip">#confession</span>
               <span class="chip">#oops</span>
               <span class="chip">#lol</span>
@@ -197,9 +196,12 @@
           </div>
         </aside>
       </div>
-
       <p class="footer">© 2026 WTF Confessions</p>
     </div>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script> -->
     <script src="app.js"></script>
+    <script src="/data/confession.js"></script>
+
+    <!-- <script src="translate.js"></script> -->
   </body>
 </html>
